@@ -31,6 +31,21 @@ npm install
 Integrations → Convex and activate it. Copy the publishable key, the secret
 key and the Frontend API URL (the issuer domain).
 
+Clerk's default session token carries no email or name, and LendLoop needs
+both (the admin role is granted by verified email, and notifications greet
+people by first name). Open Sessions → Customize session token and add:
+
+```json
+{
+  "email": "{{user.primary_email_address}}",
+  "email_verified": "{{user.email_verified}}",
+  "name": "{{user.full_name}}",
+  "given_name": "{{user.first_name}}"
+}
+```
+
+Convex reads these standard claims into `ctx.auth.getUserIdentity()`.
+
 **2. Convex.**
 
 ```bash

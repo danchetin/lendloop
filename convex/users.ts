@@ -26,7 +26,8 @@ export const store = mutation({
     if (!identity) throw new Error("Not signed in");
 
     const email = identity.email?.toLowerCase();
-    const name = identity.name ?? identity.givenName ?? email ?? "Neighbor";
+    // Never fall back to the email: the name is shown to other users.
+    const name = identity.name?.trim() || identity.givenName?.trim() || "Neighbor";
     const shouldBeAdmin =
       !!email && identity.emailVerified === true && adminEmails().has(email);
 
