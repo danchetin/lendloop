@@ -144,7 +144,7 @@ src/
   app/page.tsx     public page
   app/app/page.tsx signed-in board (tabs)
   components/      tabs and small UI pieces
-  middleware.ts    Clerk route protection for /app
+  middleware.ts    attaches Clerk auth state (checks live in app/app/layout.tsx)
 n8n/workflows/     exported workflows (no secrets inside)
 ```
 

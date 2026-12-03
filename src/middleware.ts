@@ -1,11 +1,9 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { clerkMiddleware } from "@clerk/nextjs/server";
 
-// The page shell is protected here; the data is protected in Convex functions.
-const isProtected = createRouteMatcher(["/app(.*)"]);
-
-export default clerkMiddleware(async (auth, req) => {
-  if (isProtected(req)) await auth.protect();
-});
+// Middleware only attaches Clerk's auth state to the request. Access checks
+// live where the data is: /app's layout calls auth.protect(), and every Convex
+// function checks the caller's identity and role itself.
+export default clerkMiddleware();
 
 export const config = {
   matcher: [
